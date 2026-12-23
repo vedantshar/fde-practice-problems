@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+**/nightly_copy.sqlite
+**/logs/my_*
+**/logs/mine_run.json
+**/my_answers.json

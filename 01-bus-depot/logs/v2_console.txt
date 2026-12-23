@@ -1,0 +1,11 @@
+Q01 OK  | truth=34 | Route 12 had 34 breakdowns in November 2026, according to a query against the breakdowns view (`V_BR
+Q02 OK  | truth=12 | Route 12 had 12 towing events in November 2026, based on a query of the V_BREAKDOWNS table.
+Q03 OK  | truth=[12, 7, 19, 42, 53] | The five routes with the most breakdowns in November 2026 were Route 12 (34), Route 7 (9), Route 19 
+Q04 OK  | truth=273 | There were 273 breakdowns in November 2026.
+Q05 OK  | truth=41066 | 41,066 trips were completed in November 2026, based on the `V_TRIPS` query filtered to `start_ist` w
+Q06 OK  | truth=2625 | 2625 trips were cancelled in November 2026.
+Q07 OK  | truth=170 | 170 buses were overdue for service as of 1 December 2026, based on the service records query.
+Q08 OK  | truth=Airport Road | Airport Road had the most breakdowns in November 2026, with 39.
+Q09 OK  | truth=None | A breakdown is any bus that is towed, or any unplanned stop of more than 20 minutes, per SOP-BRK-001
+Q10 OK  | truth=None | A bus more than 7 days overdue for service must not go on a route without the depot manager's writte
+v2 score: 10 / 10

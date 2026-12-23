@@ -1,0 +1,12 @@
+{
+  "Q01": "a number",
+  "Q02": "a number",
+  "Q03": "five route numbers, most breakdowns first, separated by commas",
+  "Q04": "a number",
+  "Q05": "a number",
+  "Q06": "a number",
+  "Q07": "a number",
+  "Q08": "a depot name",
+  "Q09": "the definition, in the rule's words, with the file's version or date",
+  "Q10": "what the rule requires, in its own words"
+}

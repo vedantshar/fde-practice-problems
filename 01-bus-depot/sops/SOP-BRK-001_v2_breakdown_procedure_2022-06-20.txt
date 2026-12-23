@@ -1,0 +1,8 @@
+NAGAR PARIVAHAN - SOP-BRK-001 BREAKDOWN PROCEDURE (version 2, issued 2022-06-20)
+Supersedes version 1.
+Definition. A breakdown is any stop of more than 30 minutes, or any bus that has to be towed.
+Driver actions. Hazards on, call the controller, triangle 50 m behind, no repairs except a tyre change.
+Controller actions. Log the event. Relief bus within 30 minutes. Inform the depot manager.
+Towing. Arranged by the depot manager. Record vendor and time at depot.
+Reporting. Daily log by 18:00. Monthly figures by the depot analyst.
+(Annex A: vendor numbers, tyre sizes by model, triangle illustration, a map of depots. 16 pages in the original.)

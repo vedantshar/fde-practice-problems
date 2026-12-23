@@ -1,0 +1,9 @@
+NAGAR PARIVAHAN - SOP-BRK-001 BREAKDOWN PROCEDURE (version 1, issued 2019-03-02)
+1. Purpose. To record and respond to bus breakdowns on route.
+2. Definition. A breakdown is any stop of more than 45 minutes, or any bus that has to be towed.
+3. Driver actions. Switch on hazards. Call the depot controller. Place the warning triangle 50 m behind the bus. Do not attempt repairs other than a tyre change.
+4. Controller actions. Log the event. Dispatch a relief bus within 40 minutes. Inform the depot manager.
+5. Towing. Towing is arranged by the depot manager. Record the tow vendor and the time the bus reached the depot.
+6. Reporting. The controller enters the breakdown in the daily log by 18:00. Monthly figures are compiled by the depot analyst.
+7. Review. This SOP is reviewed every 3 years.
+(Annex A: a long list of vendor phone numbers, tyre sizes by model, and an illustration of the warning triangle. 14 pages in the original.)

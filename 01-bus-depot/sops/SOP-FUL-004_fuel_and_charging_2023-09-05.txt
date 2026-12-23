@@ -1,0 +1,2 @@
+FUEL AND CHARGING (2023-09-05)
+Diesel and CNG buses are fuelled at the depot at end of shift. EV buses are charged overnight; charging below 20 percent battery before a shift needs the controller's approval.

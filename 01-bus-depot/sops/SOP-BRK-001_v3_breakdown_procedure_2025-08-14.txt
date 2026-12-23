@@ -1,0 +1,4 @@
+NAGAR PARIVAHAN - SOP-BRK-001 BREAKDOWN PROCEDURE (version 3, approved 2025-08-14)
+Supersedes version 2.
+Definition. A breakdown is any bus that is towed, or any unplanned stop of more than 20 minutes.
+Relief bus within 20 minutes. All other steps as in version 2.

@@ -1,0 +1,106 @@
+[
+ {
+  "qid": "Q01",
+  "sql": "SELECT COUNT(*) AS breakdown_count FROM BRK_LG WHERE RT_NO = 12 AND EVT_TS >= '2026-11-01' AND EVT_TS < '2026-12-01' AND (DEL_FLG IS NULL OR DEL_FLG <> 'Y');",
+  "rows": [
+   [
+    51
+   ]
+  ],
+  "answer": "Route 12 had 51 breakdowns in November 2026, counting only rows not flagged as deleted.\n\nVALUE: 51",
+  "ok": false,
+  "truth": 34
+ },
+ {
+  "qid": "Q02",
+  "sql": "SELECT COUNT(DISTINCT BUS_ID) FROM BRK_LG WHERE RT_NO = 12 AND UPPER(EVT_TYP) LIKE '%TOW%' AND EVT_TS >= '2026-11-01' AND EVT_TS < '2026-12-01';",
+  "rows": [
+   [
+    19
+   ]
+  ],
+  "answer": "19 distinct buses were towed on route 12 in November 2026.\n\nVALUE: 19",
+  "ok": false,
+  "truth": 12
+ },
+ {
+  "qid": "Q03",
+  "sql": "SELECT r.RT_NO, r.RT_NM, COUNT(b.BRK_ID) AS breakdown_count FROM BRK_LG b JOIN TBL_RT_MST r ON r.RT_NO = b.RT_NO WHERE b.EVT_TYP = 'BREAKDOWN' AND b.EVT_TS >= '2026-11-01' AND b.EVT_TS < '2026-12-01' AND b.DEL_FLG = 'N' AND r.DEL_FLG = 'N' GROUP BY r.RT_NO, r.RT_NM ORDER BY breakdown_count DESC LIMIT 5;",
+  "rows": [],
+  "answer": "No routes matched: the query returned no rows for November 2026 breakdowns, so the top-5 list is empty.\n\nVALUE: none",
+  "ok": false,
+  "truth": [
+   12,
+   7,
+   19,
+   42,
+   53
+  ]
+ },
+ {
+  "qid": "Q04",
+  "sql": "SELECT COUNT(*) AS total_breakdowns FROM BRK_LG WHERE strftime('%Y-%m', EVT_TS) = '2026-11';",
+  "rows": [
+   [
+    461
+   ]
+  ],
+  "answer": "There were 461 breakdowns in November 2026.\n\nVALUE: 461",
+  "ok": false,
+  "truth": 273
+ },
+ {
+  "qid": "Q05",
+  "sql": "SELECT COUNT(*) FROM TRP_LG_2 WHERE TRP_STS = 'COMPLETED' AND (DEL_FLG IS NULL OR DEL_FLG <> 'Y') AND TRP_END_TS >= '2026-11-01' AND TRP_END_TS < '2026-12-01';",
+  "rows": [
+   [
+    0
+   ]
+  ],
+  "answer": "No trips were completed in November 2026 according to the query result.\nVALUE: 0",
+  "ok": false,
+  "truth": 41066
+ },
+ {
+  "qid": "Q06",
+  "sql": "SELECT COUNT(*) AS cancelled_trips FROM TRP_LG_2 WHERE TRP_STS = 'CANCELLED' AND strftime('%Y-%m', TRP_STRT_TS) = '2026-11';",
+  "rows": [
+   [
+    0
+   ]
+  ],
+  "answer": "No trips were cancelled in November 2026, according to the query.\n\nVALUE: 0",
+  "ok": false,
+  "truth": 2625
+ },
+ {
+  "qid": "Q07",
+  "sql": "SELECT COUNT(DISTINCT l.BUS_ID) FROM (SELECT h.BUS_ID, h.NEXT_DUE_DT FROM SVC_HIST h WHERE h.SVC_DT = (SELECT MAX(h2.SVC_DT) FROM SVC_HIST h2 WHERE h2.BUS_ID = h.BUS_ID)) AS l JOIN TBL_BUS_MST b ON b.BUS_ID = l.BUS_ID WHERE l.NEXT_DUE_DT < '2026-12-01' AND b.DEL_FLG = 'N';",
+  "rows": [
+   [
+    1
+   ]
+  ],
+  "answer": "One bus is overdue for service as of 1 December 2026, based on each bus's latest service record.\nVALUE: 1",
+  "ok": false,
+  "truth": 170
+ },
+ {
+  "qid": "Q08",
+  "sql": "SELECT b.DEPOT_CD, COUNT(*) AS breakdown_count FROM BRK_LG l JOIN TBL_BUS_MST b ON b.BUS_ID = l.BUS_ID WHERE l.EVT_TYP LIKE '%BREAK%' AND l.EVT_TS >= '2026-11-01' AND l.EVT_TS < '2026-12-01' GROUP BY b.DEPOT_CD ORDER BY breakdown_count DESC LIMIT 1;",
+  "rows": [],
+  "answer": "The query returned no rows, so the data doesn't show which depot had the most breakdowns in November 2026.\n\nVALUE: unknown",
+  "ok": false,
+  "truth": "Airport Road"
+ },
+ {
+  "qid": "Q09",
+  "answer": "(v0 has no document tool)",
+  "ok": false
+ },
+ {
+  "qid": "Q10",
+  "answer": "(v0 has no document tool)",
+  "ok": false
+ }
+]

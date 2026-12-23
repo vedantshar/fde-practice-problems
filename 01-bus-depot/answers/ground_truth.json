@@ -1,0 +1,30 @@
+{
+ "route12_breakdowns_nov_ist_agreed_definition": 34,
+ "route12_towed_only_nov_ist": 12,
+ "route12_naive_all_rows_nov_utc": 53,
+ "top5_routes_by_breakdowns": [
+  [
+   12,
+   34
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   19,
+   8
+  ],
+  [
+   42,
+   8
+  ],
+  [
+   53,
+   8
+  ]
+ ],
+ "total_breakdowns_agreed": 273,
+ "completed_trips_nov_ist_active": 41066,
+ "all_trip_rows": 46622
+}

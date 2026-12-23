@@ -1,0 +1,2 @@
+DATA ENTRY (2020-05-08)
+Bus numbers are entered as B- followed by four digits, for example B-0042. Entries made by hand may differ; the monthly report corrects them. Deleted entries are marked Y in DEL_FLG. A blank DEL_FLG means the entry is active.

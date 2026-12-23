@@ -1,0 +1,23 @@
+Q01 BAD | truth=34 | Route 12 had 51 breakdowns in November 2026, counting only rows not flagged as deleted.
+
+VALUE: 51
+Q02 BAD | truth=12 | 19 distinct buses were towed on route 12 in November 2026.
+
+VALUE: 19
+Q03 BAD | truth=[12, 7, 19, 42, 53] | No routes matched: the query returned no rows for November 2026 breakdowns, so the top-5 list is empty.
+
+VALUE
+Q04 BAD | truth=273 | There were 461 breakdowns in November 2026.
+
+VALUE: 461
+Q05 BAD | truth=41066 | No trips were completed in November 2026 according to the query result.
+VALUE: 0
+Q06 BAD | truth=2625 | No trips were cancelled in November 2026, according to the query.
+
+VALUE: 0
+Q07 BAD | truth=170 | One bus is overdue for service as of 1 December 2026, based on each bus's latest service record.
+VALUE: 1
+Q08 BAD | truth=Airport Road | The query returned no rows, so the data doesn't show which depot had the most breakdowns in November 2026.
+
+VA
+v0 score: 0 / 10

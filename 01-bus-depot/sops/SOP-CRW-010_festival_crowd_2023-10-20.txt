@@ -1,0 +1,2 @@
+FESTIVAL CROWD CONTROL (2023-10-20)
+For festivals, depot managers may add extra trips. Crowd limits per bus are 1.5 times seated capacity. Extra trips are logged with the normal trip log.

@@ -1,0 +1,118 @@
+[
+ {
+  "qid": "Q01",
+  "question": "How many breakdowns did route 12 have in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT COUNT(*) AS breakdowns_route_12_nov_2026 FROM V_BREAKDOWNS WHERE CAST(route_no AS INTEGER) = 12 AND is_breakdown = 1 AND event_ist >= '2026-11-01' AND event_ist < '2026-12-01'"
+  },
+  "answer": "Route 12 had 34 breakdowns in November 2026, according to a query against the breakdowns view (`V_BREAKDOWNS`).\n\nVALUE: 34",
+  "ok": true,
+  "truth": 34
+ },
+ {
+  "qid": "Q02",
+  "question": "How many towing events did route 12 have in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT COUNT(*) AS towing_events FROM V_BREAKDOWNS WHERE route_no = '12' AND event_type = 'TOW' AND event_ist >= '2026-11-01' AND event_ist < '2026-12-01'"
+  },
+  "answer": "Route 12 had 12 towing events in November 2026, based on a query of the V_BREAKDOWNS table.\n\nVALUE: 12",
+  "ok": true,
+  "truth": 12
+ },
+ {
+  "qid": "Q03",
+  "question": "Which 5 routes had the most breakdowns in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT r.route_no, r.route_name, COUNT(*) AS breakdowns FROM V_BREAKDOWNS b JOIN V_ROUTE r ON r.route_no = b.route_no WHERE b.is_breakdown = 1 AND b.event_ist >= '2026-11-01' AND b.event_ist < '2026-12-01' GROUP BY r.route_no, r.route_name ORDER BY breakdowns DESC LIMIT 5"
+  },
+  "answer": "The five routes with the most breakdowns in November 2026 were Route 12 (34), Route 7 (9), Route 19 (8), Route 42 (8), and Route 53 (8).\n\nVALUE: 12, 7, 19, 42, 53",
+  "ok": true,
+  "truth": [
+   12,
+   7,
+   19,
+   42,
+   53
+  ]
+ },
+ {
+  "qid": "Q04",
+  "question": "How many breakdowns were there in total in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT COUNT(*) AS breakdowns_nov_2026 FROM V_BREAKDOWNS WHERE is_breakdown = 1 AND event_ist >= '2026-11-01' AND event_ist < '2026-12-01'"
+  },
+  "answer": "There were 273 breakdowns in November 2026.\n\nVALUE: 273",
+  "ok": true,
+  "truth": 273
+ },
+ {
+  "qid": "Q05",
+  "question": "How many trips were completed in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT COUNT(*) AS completed_trips_nov_2026 FROM V_TRIPS WHERE status = 'completed' AND start_ist >= '2026-11-01' AND start_ist < '2026-12-01';"
+  },
+  "answer": "41,066 trips were completed in November 2026, based on the `V_TRIPS` query filtered to `start_ist` within that month.\n\nVALUE: 41066",
+  "ok": true,
+  "truth": 41066
+ },
+ {
+  "qid": "Q06",
+  "question": "How many trips were cancelled in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT COUNT(*) AS cancelled_trips_nov_2026 FROM V_TRIPS WHERE status = 'cancelled' AND start_ist >= '2026-11-01' AND start_ist < '2026-12-01'"
+  },
+  "answer": "2625 trips were cancelled in November 2026.\n\nVALUE: 2625",
+  "ok": true,
+  "truth": 2625
+ },
+ {
+  "qid": "Q07",
+  "question": "How many buses are overdue for service as of 1 December 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT COUNT(DISTINCT bus_id) AS overdue_buses FROM V_SERVICE WHERE next_due_date < '2026-12-01'"
+  },
+  "answer": "170 buses were overdue for service as of 1 December 2026, based on the service records query.\n\nVALUE: 170",
+  "ok": true,
+  "truth": 170
+ },
+ {
+  "qid": "Q08",
+  "question": "Which depot had the most breakdowns in November 2026?",
+  "call": {
+   "tool": "run_query",
+   "sql": "SELECT d.depot_name, COUNT(*) AS breakdowns FROM V_BREAKDOWNS b JOIN V_DEPOT d ON b.depot_cd = d.depot_cd WHERE b.is_breakdown = 1 AND b.event_ist >= '2026-11-01' AND b.event_ist < '2026-12-01' GROUP BY d.depot_name ORDER BY breakdowns DESC LIMIT 1"
+  },
+  "answer": "Airport Road had the most breakdowns in November 2026, with 39.\n\nVALUE: Airport Road",
+  "ok": true,
+  "truth": "Airport Road"
+ },
+ {
+  "qid": "Q09",
+  "question": "What is the current definition of a breakdown according to our procedures? Cite the document.",
+  "call": {
+   "tool": "search_sops",
+   "query": "breakdown definition towed stopped over 20 minutes"
+  },
+  "answer": "A breakdown is any bus that is towed, or any unplanned stop of more than 20 minutes, per SOP-BRK-001_v3_breakdown_procedure_2025-08-14.txt (dated 2025-08-14), which supersedes version 2's 30-minute threshold.\n\nVALUE: Any towed bus, or any unplanned stop of more than 20 minutes",
+  "ok": true,
+  "truth": null
+ },
+ {
+  "qid": "Q10",
+  "question": "What must happen before a bus that is more than 7 days overdue for service goes on a route?",
+  "call": {
+   "tool": "search_sops",
+   "query": "overdue service more than 7 days before bus goes on route"
+  },
+  "answer": "A bus more than 7 days overdue for service must not go on a route without the depot manager's written approval, per SOP-SVC-003_service_schedule_2024-02-01.txt (dated 2024-02-01, so it may be out of date).\n\nVALUE: depot manager's written approval",
+  "ok": true,
+  "truth": null
+ }
+]
